@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyomostudio"
+version = "0.1.0"
+description = "A PyQt6 IDE for Pyomo optimization modeling"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "PyomoStudio Contributors"}]
+keywords = ["pyomo", "optimization", "IDE", "PyQt6", "linear programming", "MIP", "NLP"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "PyQt6>=6.6.0",
+    "PyQt6-QScintilla>=2.14.1",
+    "pyomo>=6.7.0",
+    "matplotlib>=3.8.0",
+    "numpy>=1.24.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-qt>=4.4.0",
+    "pytest-cov>=4.1.0",
+    "black>=23.0",
+    "ruff>=0.1.0",
+    "mypy>=1.5.0",
+    "build>=1.0.0",
+    "twine>=4.0.0",
+]
+
+[project.scripts]
+pyomostudio = "pyomostudio.__main__:main"
+
+[project.gui-scripts]
+pyomostudio-gui = "pyomostudio.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/your-org/pyomostudio"
+"Bug Tracker" = "https://github.com/your-org/pyomostudio/issues"
+Documentation = "https://pyomostudio.readthedocs.io"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pyomostudio = [
+    "resources/styles/*.qss",
+    "resources/icons/*.svg",
+    "core/runner_script.py",
+]
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311", "py312"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
